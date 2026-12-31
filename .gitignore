@@ -1,0 +1,68 @@
+# ------------------------------------------------------------------
+# PDK / tool outputs must not be published (GPDK045 is licensed IP).
+# Only RTL, testbenches and scripts are tracked.
+# ------------------------------------------------------------------
+
+# PDK itself (never copy into the repo)
+GPDK045/
+
+# Synthesis outputs (netlist / sdf / reports contain library data)
+proj1_make/TOP/SYN/log/*
+proj1_make/TOP/SYN/report/*
+proj1_make/TOP/SYN/unmapped/*
+proj1_make/TOP/SYN/mapped/*
+proj1_make/TOP/SYN/fv/*
+proj1_make/TOP/SYN/cds_syn_runtime
+proj1_make/TOP/SYN/genus.*
+!proj1_make/TOP/SYN/*/.gitkeep
+
+# Simulation outputs
+xcelium.d/
+INCA_libs/
+*.shm/
+*.vcd
+*.diag
+*.history
+*.log
+xrun.key
+xmprof.out
+verilog.dump
+proj1_make/TOP/SIM/*/dump/*
+!proj1_make/TOP/SIM/*/dump/.gitkeep
+
+# Equivalence check outputs
+proj1_make/TOP/EC/log/*
+!proj1_make/TOP/EC/log/.gitkeep
+proj1_make/TOP/EC/POST/log/*
+!proj1_make/TOP/EC/POST/log/.gitkeep
+
+# Pre-layout sim : copied netlist / SDF (library-derived) and dumps
+proj1_make/TOP/SIM/PRE/*.v
+proj1_make/TOP/SIM/PRE/*.sdf
+
+# Post-layout sim : copied PnR netlist / Tempus SDF and sim outputs
+proj1_make/TOP/SIM/POST/*/*.v
+proj1_make/TOP/SIM/POST/*/*.sdf
+proj1_make/TOP/SIM/POST/*/*.log
+proj1_make/TOP/SIM/POST/*/xcelium.d/
+proj1_make/TOP/SIM/POST/*/dump/*
+!proj1_make/TOP/SIM/POST/*/dump/.gitkeep
+
+# STA outputs
+proj1_make/TOP/STA/*/report/*
+!proj1_make/TOP/STA/*/report/.gitkeep
+proj1_make/TOP/STA/*/*.sdf
+proj1_make/TOP/STA/*/tempus.*
+!proj1_make/TOP/STA/*/tempus.tcl
+
+# PnR outputs (database, GDS, netlist, SDF, logs, reports) : keep scripts only
+proj1_make/TOP/PNR/*
+!proj1_make/TOP/PNR/*.tcl
+!proj1_make/TOP/PNR/*.view
+!proj1_make/TOP/PNR/*.sh
+!proj1_make/TOP/PNR/README.md
+!proj1_make/TOP/PNR/reports/
+!proj1_make/TOP/PNR/timingReports/
+proj1_make/TOP/PNR/reports/*/*
+proj1_make/TOP/PNR/timingReports/*
+!proj1_make/TOP/PNR/**/.gitkeep
